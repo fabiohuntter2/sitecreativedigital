@@ -22,7 +22,7 @@ export async function loginAction(_: unknown, formData: FormData): Promise<{ err
     return { error: "Login não configurado. Veja o README (seção 4)." };
   }
   const ip = await clientIp(headers());
-  if (!rateLimit(`login:${ip}`, 6, 15 * 60_000).ok) {
+  if (!(await rateLimit(`login:${ip}`, 6, 15 * 60_000)).ok) {
     return { error: "Muitas tentativas. Aguarde 15 minutos." };
   }
   const email = String(formData.get("email") || "").trim().toLowerCase();

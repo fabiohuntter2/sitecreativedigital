@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     if (size > ADMIN_MAX_BYTES) return NextResponse.json({ error: "Arquivo acima de 500 MB" }, { status: 413 });
   } else {
     const ip = await clientIp(headers());
-    if (!rateLimit(`upload:${ip}`, 12, 15 * 60_000).ok) {
+    if (!(await rateLimit(`upload:${ip}`, 12, 15 * 60_000)).ok) {
       return NextResponse.json({ error: "Muitos envios. Tente novamente em alguns minutos." }, { status: 429 });
     }
     if (size > PUBLIC_MAX_BYTES) return NextResponse.json({ error: "Cada arquivo pode ter no máximo 25 MB" }, { status: 413 });

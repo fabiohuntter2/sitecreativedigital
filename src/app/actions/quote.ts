@@ -47,7 +47,7 @@ function protocol() {
 
 export async function submitQuote(input: QuoteInput): Promise<QuoteResult> {
   const ip = await clientIp(headers());
-  if (!rateLimit(`quote:${ip}`, 5, 10 * 60_000).ok) {
+  if (!(await rateLimit(`quote:${ip}`, 5, 10 * 60_000)).ok) {
     return { ok: false, error: "Muitas solicitações em sequência. Aguarde alguns minutos ou fale conosco direto pelo WhatsApp." };
   }
 
